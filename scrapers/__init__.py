@@ -6,6 +6,7 @@ from .stepstone import StepstoneScraper
 from .remotive import RemotiveScraper
 from .adzuna import AdzunaScraper
 from .jsearch import JSearchScraper
+from .thejobsapi import TheJobsAPIScraper
 from .linkedin_guest import LinkedInGuestScraper
 from .arbeitnow import ArbeitnowScraper
 from .themuse import TheMuseScraper
@@ -36,6 +37,7 @@ SCRAPERS = {
     "remotive": RemotiveScraper,
     "adzuna": AdzunaScraper,
     "jsearch": JSearchScraper,
+    "thejobsapi": TheJobsAPIScraper,
     "arbeitnow": ArbeitnowScraper,
     "themuse": TheMuseScraper,
     "himalayas": HimalayasScraper,

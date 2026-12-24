@@ -49,6 +49,7 @@ Fully automated job application system: scrapes listings from multiple job sourc
 | **Himalayas** | REST API | No |
 | **The Muse** | REST API | No |
 | **Adzuna** | REST API | Yes ([developer.adzuna.com](https://developer.adzuna.com)) |
+| The [Jobs API](https://thejobsapi.com/) | REST API | No for previews, yes for scraping |
 | **JSearch** (Google Jobs) | RapidAPI | Yes ([rapidapi.com](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch)) |
 | **LinkedIn** | Guest scraper | No |
 | **Indeed** | Web scraper | No |
@@ -58,6 +59,24 @@ Fully automated job application system: scrapes listings from multiple job sourc
 | **Wuzzuf** | Web scraper (Egypt) | No |
 | **Bayt** | Web scraper (MENA) | No |
 | **GulfTalent** | Web scraper (Gulf) | No |
+
+### Preview US jobs without saving them
+
+After installing the dependencies, run:
+
+```bash
+python -c "from scrapers.thejobsapi import preview; preview()"
+```
+
+This prints five listings from a shared sample of 500 US jobs refreshed daily.
+It requires no key and leaves the database and application pipeline untouched.
+Use `preview('engineer')` to filter by title.
+
+For account searches, set `THEJOBSAPI_KEY` in `.env` and run
+`python main.py scrape --boards thejobsapi --max 10`. Each keyword and
+location pair uses account credits. Choose country names or codes for the US,
+Canada, UK, Germany or Australia. Empty locations and `Remote` use the US.
+Other locations are skipped. The scraper never falls back to the sample.
 
 ---
 

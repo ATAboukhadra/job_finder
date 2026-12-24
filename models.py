@@ -83,6 +83,7 @@ class JobBoard(Enum):
     REMOTIVE = "remotive"
     ADZUNA = "adzuna"
     JSEARCH = "jsearch"
+    THEJOBSAPI = "thejobsapi"
     ARBEITNOW = "arbeitnow"
     THEMUSE = "themuse"
     HIMALAYAS = "himalayas"

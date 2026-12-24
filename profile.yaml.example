@@ -68,6 +68,7 @@ search:
     - himalayas     # Remote tech jobs, no API key needed
     - themuse       # Curated tech jobs, no API key needed
     - adzuna        # Needs ADZUNA_APP_ID + ADZUNA_APP_KEY in .env
+    # - thejobsapi  # Optional account search, needs THEJOBSAPI_KEY in .env
     - jsearch       # Google Jobs via RapidAPI — needs RAPIDAPI_KEY in .env
     - greenhouse    # Direct company ATS pages (see companies section below)
     - lever         # Direct company ATS pages (see companies section below)
