@@ -20,8 +20,12 @@ TYPES = {"full-time": "FULL_TIME", "part-time": "PART_TIME", "contract": "CONTRA
 
 def _job(item: dict) -> Job:
     salary = item.get("salary") or {}
-    bounds = [str(salary[k]) for k in ("min", "max") if salary.get(k) is not None]
-    pay = " ".join(filter(None, (salary.get("currency"), " - ".join(bounds), salary.get("period"))))
+    low, high = salary.get("min"), salary.get("max")
+    if not low and high:
+        amount = f"up to {high}"
+    else:
+        amount = " - ".join(str(n) for n in (low, high) if n is not None)
+    pay = " ".join(filter(None, (salary.get("currency"), amount, salary.get("period"))))
     return Job(
         title=item["title"],
         company=item.get("organization") or "Unknown",
@@ -29,7 +33,7 @@ def _job(item: dict) -> Job:
         url=item.get("url") or item.get("apply_url"),
         board=JobBoard.THEJOBSAPI,
         description=item.get("description_text") or "",
-        salary=pay if bounds else "",
+        salary=pay if amount else "",
         date_posted=item.get("posted_at") or "",
         job_type=", ".join(t.lower().replace("_", "-") for t in item.get("employment_types") or []),
         is_remote=item.get("remote") is True,

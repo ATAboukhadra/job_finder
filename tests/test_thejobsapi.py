@@ -38,6 +38,13 @@ class TestTheJobsAPI(unittest.TestCase):
             params={"title": "engineer", "limit": 5}, headers={}, timeout=20,
         )
 
+    def test_weekly_ceiling_is_not_a_zero_based_range(self, get):
+        salary = {"currency": "USD", "min": 0, "max": 1200, "period": "WEEK"}
+        get.return_value = page([dict(ITEM, salary=salary)])
+        query = SearchQuery("Engineer", location="United States")
+        job, = SCRAPERS["thejobsapi"]().scrape(query, max_results=1)
+        self.assertEqual(job.salary, "USD up to 1200 WEEK")
+
     def test_account_search_follows_empty_pages_and_maps_job(self, get):
         get.side_effect = [page([], "next"), page([ITEM], "again")]
         query = SearchQuery("Engineer", location="United States", remote=True, job_type="full-time")
